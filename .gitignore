@@ -1,0 +1,15 @@
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.openai/local/
+*.tar.gz
+
+# 原始作品素材與私人履歷原檔只保留在雲端／本機，不上傳至公開 GitHub
+/作品素材/
+*.pdf
+*.pages
+內容整理說明.md
+
+# 自動產出成品（由 GitHub Actions 線上自動建置）
+/dist/
