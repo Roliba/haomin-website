@@ -12,6 +12,10 @@ artists_en: Hao-Min Huang, Fang-Yu Tsuei
 materials_zh: 互動裝置；6 × 10 m
 materials_en: Interactive installation; 6 × 10 m
 video:
+video_file: explore-light.mp4
+video_poster: explore-light-video-poster.jpg
+video_caption_zh: 作品動態紀錄
+video_caption_en: Video documentation
 exhibitions_zh:
 exhibitions_en:
 credit_zh:

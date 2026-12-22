@@ -237,6 +237,10 @@ def load_works() -> list[dict[str, Any]]:
                 "credit_zh": meta.get("credit_zh", ""),
                 "credit_en": meta.get("credit_en", meta.get("credit_zh", "")),
                 "video": meta.get("video", ""),
+                "video_file": meta.get("video_file", ""),
+                "video_poster": meta.get("video_poster", ""),
+                "video_caption_zh": meta.get("video_caption_zh", ""),
+                "video_caption_en": meta.get("video_caption_en", meta.get("video_caption_zh", "")),
                 "link_url": meta.get("link_url", ""),
                 "link_label_zh": meta.get("link_label_zh", ""),
                 "link_label_en": meta.get("link_label_en", meta.get("link_label_zh", "")),
@@ -648,6 +652,20 @@ def render_work_detail(
             f'target="_blank" rel="noopener noreferrer">{esc(link_label)} ↗</a>'
         )
 
+    embed_video_html = ""
+    if work["video_file"]:
+        vcap = work["video_caption_zh"] if lang == "zh" else work["video_caption_en"]
+        vcap_tag = f"\n      <figcaption>{esc(vcap)}</figcaption>" if vcap else ""
+        poster_attr = f' poster="{asset_prefix}images/{esc(work["video_poster"])}"' if work["video_poster"] else ""
+        embed_video_html = (
+            '\n    <figure class="project-video">\n'
+            f'      <video controls playsinline preload="metadata"{poster_attr}>\n'
+            f'        <source src="{asset_prefix}videos/{esc(work["video_file"])}" type="video/mp4">\n'
+            "      </video>"
+            f"{vcap_tag}\n"
+            "    </figure>"
+        )
+
     gallery_html = ""
     if work["gallery"]:
         figs = []
@@ -678,6 +696,7 @@ def render_work_detail(
         f"{video_html}"
         f"{ext_link_html}\n"
         "    </div>"
+        f"{embed_video_html}"
         f"{gallery_html}\n"
         f'    <nav class="project-nav" aria-label="{labels["nav_aria"]}">\n'
         f'      <a href="{prev_work["slug"]}.html">{labels["prev"]}</a>\n'
@@ -903,6 +922,10 @@ def build_site(check_only: bool = False) -> tuple[int, list[str]]:
         seen_slugs.add(w["slug"])
         if w["image"] and not (STATIC_DIR / "images" / w["image"]).exists():
             warnings.append(f'找不到封面圖片：static/images/{w["image"]}（{w["source"]}）')
+        if w["video_file"] and not (STATIC_DIR / "videos" / w["video_file"]).exists():
+            warnings.append(f'找不到影片檔案：static/videos/{w["video_file"]}（{w["source"]}）')
+        if w["video_poster"] and not (STATIC_DIR / "images" / w["video_poster"]).exists():
+            warnings.append(f'找不到影片封面圖：static/images/{w["video_poster"]}（{w["source"]}）')
         for g in w["gallery"]:
             if not (STATIC_DIR / "images" / g["image"]).exists():
                 warnings.append(f'找不到延伸圖片：static/images/{g["image"]}（{w["source"]}）')
